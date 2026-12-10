@@ -14,7 +14,7 @@ enum class LogLevel
 class Logger
 {
 public:
-    void Log(LogLevel level, std::string message);
-    void CreateLogger();
+    static void Log(LogLevel level, std::string message);
+    static void CreateLogger();
 
 };

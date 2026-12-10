@@ -61,15 +61,14 @@ int main(int argc, char* argv[])
     {
         return 0;
     }
+    Logger::CreateLogger();
+    Logger::Log(LogLevel::INFO, "Application started");
     std::string input = argv[1];
     std::vector<std::bitset<8>> binary = ConvertInputToBinary(input);
     for (const auto &bit : binary)
     {
         std::cout << bit << std::endl;
     }
-    Logger logger;
-    logger.CreateLogger();
-    logger.Log(LogLevel::ERROR, "hello");
     std::vector<std::pair<int, int>> qpskGroups = MapBitsToQPSK(binary);
     return 0;
 }
